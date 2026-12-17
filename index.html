@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CardManager eBay Sign-In</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; text-align: center; padding: 3em 1.5em; color: #222; }
+  a.button { display: inline-block; margin-top: 1.5em; padding: 0.8em 1.6em; border-radius: 12px;
+             background: #0a7cff; color: white; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<h2>Returning to CardManager…</h2>
+<p>This page only hands eBay's sign-in result back to the CardManager app. Nothing is stored here.</p>
+<a class="button" id="back" href="cardmanager://ebay-auth">Return to CardManager</a>
+<script>
+  // Pass eBay's sign-in result (code and state, or an error) straight to the app.
+  var target = "cardmanager://ebay-auth" + window.location.search;
+  document.getElementById("back").href = target;
+  window.location.replace(target);
+</script>
+</body>
+</html>
